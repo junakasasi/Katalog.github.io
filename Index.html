@@ -1,0 +1,1383 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jejak Peradaban, Bumi Anoa | Digital Flipbook</title>
+
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://unpkg.com">
+
+<style>
+
+/* =========================================
+   1. TEMA UTAMA
+========================================= */
+
+:root {
+  --bg: #211811;
+  --panel: #302319;
+  --brown: #493322;
+  --gold: #b99a62;
+  --cream: #f3eadb;
+  --muted: #cbbda8;
+  --dark: #17110d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  color: var(--cream);
+  font-family: Georgia, serif;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 12%,
+      #59432e 0%,
+      #2b2018 43%,
+      #17120f 100%
+    );
+}
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+header {
+  padding: 20px 15px 17px;
+  text-align: center;
+
+  background: rgba(28, 21, 16, .96);
+  border-bottom: 1px solid #806b4d;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,.25);
+}
+
+header h1 {
+  margin: 0;
+
+  color: #e6d3ad;
+
+  font-size: clamp(18px, 3vw, 28px);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+header p {
+  margin: 8px 0 0;
+
+  color: var(--muted);
+
+  font: 11px/1.5 Arial, sans-serif;
+  letter-spacing: .13em;
+}
+
+/* =========================================
+   3. AREA UTAMA
+========================================= */
+
+main {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  padding: 20px 12px 12px;
+}
+
+#status {
+  min-height: 18px;
+
+  color: #e2c995;
+
+  font: 13px Arial, sans-serif;
+  text-align: center;
+}
+
+#progress-container {
+  width: min(80vw, 500px);
+  height: 5px;
+
+  overflow: hidden;
+
+  background: #59432e;
+  border-radius: 10px;
+}
+
+#progress {
+  width: 0%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #92764e,
+    #e6d3ad
+  );
+
+  transition: width .25s ease;
+}
+
+#err {
+  max-width: 760px;
+
+  color: #ffd1bd;
+
+  font: 13px Arial, sans-serif;
+  text-align: center;
+}
+
+/* =========================================
+   4. AREA BUKU
+========================================= */
+
+#book-wrap {
+  position: relative;
+
+  width: min(96vw, 1200px);
+  height: min(72vh, 780px);
+  min-height: 340px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 2200px;
+  transform-style: preserve-3d;
+
+  filter:
+    drop-shadow(0 24px 28px rgba(0,0,0,.65));
+}
+
+#book {
+  position: relative;
+  margin: auto;
+
+  transform-style: preserve-3d;
+  transition: transform .25s ease;
+}
+
+/* =========================================
+   5. HALAMAN ISI BUKU
+========================================= */
+
+.page {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.10),
+      transparent 7%,
+      transparent 93%,
+      rgba(0,0,0,.07)
+    ),
+    #f3eadb;
+
+  border: 1px solid rgba(90,65,38,.28);
+
+  box-shadow:
+    inset 0 0 12px rgba(80,55,30,.12),
+    0 2px 5px rgba(0,0,0,.15);
+}
+
+/* Lapisan cahaya kertas */
+
+.page:not([data-density="hard"])::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.13),
+      transparent 12%,
+      transparent 88%,
+      rgba(0,0,0,.07)
+    );
+}
+
+/* =========================================
+   6. SAMPUL PERFECT BINDING
+========================================= */
+
+.page[data-density="hard"] {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #493322,
+      #21150e 55%,
+      #59432e
+    );
+
+  border: 2px solid #a78a5a;
+
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,.4),
+    2px 3px 9px rgba(0,0,0,.45);
+}
+
+/* Punggung sampul depan */
+
+.page[data-cover="front"]::before {
+  content: "";
+
+  position: absolute;
+  z-index: 5;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 13px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #17100b,
+      #493322 35%,
+      #92764e 75%,
+      #302116
+    );
+
+  box-shadow:
+    3px 0 5px rgba(0,0,0,.35);
+
+  pointer-events: none;
+}
+
+/* Punggung sampul belakang */
+
+.page[data-cover="back"]::before {
+  content: "";
+
+  position: absolute;
+  z-index: 5;
+
+  top: 0;
+  bottom: 0;
+  right: 0;
+
+  width: 13px;
+
+  background:
+    linear-gradient(
+      270deg,
+      #17100b,
+      #493322 35%,
+      #92764e 75%,
+      #302116
+    );
+
+  box-shadow:
+    -3px 0 5px rgba(0,0,0,.35);
+
+  pointer-events: none;
+}
+
+/* Engsel bagian dalam sampul */
+
+.page[data-density="hard"]::after {
+  content: "";
+
+  position: absolute;
+  z-index: 4;
+
+  top: 0;
+  bottom: 0;
+  right: 0;
+
+  width: 12px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.25),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   7. TEPI BLOK HALAMAN
+========================================= */
+
+.page[data-density="soft"] {
+  border-top: 1px solid #d8c9ae;
+  border-bottom: 1px solid #d8c9ae;
+
+  box-shadow:
+    inset 0 0 8px rgba(80,55,30,.10),
+    1px 2px 3px rgba(0,0,0,.13);
+}
+
+.page[data-density="soft"]::before {
+  content: "";
+
+  position: absolute;
+  z-index: 3;
+
+  top: 0;
+  bottom: 0;
+  right: 0;
+
+  width: 4px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #d2c2a6,
+      #f3eadb,
+      #c4b18f
+    );
+
+  pointer-events: none;
+}
+
+/* Kanvas PDF */
+
+.page canvas {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: contain;
+
+  background: #f3eadb;
+}
+
+/* =========================================
+   8. TOMBOL NAVIGASI
+========================================= */
+
+.controls {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 14px;
+
+  color: #f4e8d1;
+
+  background:
+    linear-gradient(
+      #59432e,
+      #38291d
+    );
+
+  border: 1px solid #92764e;
+  border-radius: 3px;
+
+  cursor: pointer;
+
+  font: 13px Arial, sans-serif;
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+button:hover {
+  background: #705637;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#counter {
+  min-width: 115px;
+
+  color: #e6d3ad;
+
+  font: 13px Arial, sans-serif;
+  text-align: center;
+}
+
+/* =========================================
+   9. INPUT NOMOR HALAMAN
+========================================= */
+
+#page-input {
+  width: 75px;
+
+  padding: 9px 5px;
+
+  color: var(--cream);
+  background: #211811;
+
+  border: 1px solid #92764e;
+  border-radius: 3px;
+
+  text-align: center;
+  font: 13px Arial, sans-serif;
+}
+
+#page-input:focus {
+  outline: 1px solid var(--gold);
+}
+
+/* =========================================
+   10. THUMBNAIL
+========================================= */
+
+#thumbs {
+  width: min(96vw, 1200px);
+
+  display: flex;
+  gap: 7px;
+
+  overflow-x: auto;
+
+  padding: 9px 3px 14px;
+
+  scrollbar-color: #92764e #211811;
+  scrollbar-width: thin;
+}
+
+.thumb {
+  flex: 0 0 62px;
+
+  padding: 2px;
+
+  background: #2b2018;
+
+  border: 1px solid #806b4d;
+
+  cursor: pointer;
+}
+
+.thumb canvas {
+  width: 100%;
+  height: auto;
+
+  display: block;
+}
+
+.thumb.active {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+footer {
+  padding: 12px;
+
+  color: #b9a88f;
+
+  text-align: center;
+
+  font: 11px Arial, sans-serif;
+
+  border-top: 1px solid rgba(128,107,77,.25);
+}
+
+/* =========================================
+   12. LAYAR PENUH
+========================================= */
+
+#book-wrap:fullscreen {
+  width: 100vw;
+  height: 100vh;
+
+  max-width: none;
+  min-height: 0;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #59432e,
+      #17120f 85%
+    );
+
+  filter: none;
+}
+
+/* =========================================
+   13. RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+  header {
+    padding: 15px 10px;
+  }
+
+  header p {
+    font-size: 9px;
+  }
+
+  #book-wrap {
+    width: 96vw;
+    height: 65vh;
+    min-height: 300px;
+  }
+
+  .controls {
+    gap: 6px;
+  }
+
+  .controls button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  #counter {
+    min-width: 100px;
+  }
+
+  #thumbs {
+    gap: 5px;
+  }
+
+  .thumb {
+    flex-basis: 48px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header>
+  <h1>Jejak Peradaban, Bumi Anoa</h1>
+
+  <p>
+    UPTD MUSEUM DAN TAMAN BUDAYA
+    PROVINSI SULAWESI TENGGARA
+  </p>
+</header>
+
+
+<!-- =====================================
+     AREA FLIPBOOK
+===================================== -->
+
+<main>
+
+  <div id="status">
+    Menyiapkan katalog digital...
+  </div>
+
+  <div id="progress-container">
+    <div id="progress"></div>
+  </div>
+
+  <div id="err"></div>
+
+  <div id="book-wrap">
+    <div id="book"></div>
+  </div>
+
+  <!-- NAVIGASI -->
+
+  <div class="controls">
+
+    <button id="prev">
+      ‹ Sebelumnya
+    </button>
+
+    <span id="counter">
+      Halaman — / —
+    </span>
+
+    <button id="next">
+      Berikutnya ›
+    </button>
+
+    <input
+      id="page-input"
+      type="number"
+      min="1"
+      placeholder="Halaman"
+      aria-label="Nomor halaman"
+    >
+
+    <button id="goto">
+      Buka
+    </button>
+
+    <button id="zoomout">
+      − Zoom
+    </button>
+
+    <button id="zoomin">
+      + Zoom
+    </button>
+
+    <button id="fullscreen">
+      Layar penuh
+    </button>
+
+  </div>
+
+  <!-- THUMBNAIL -->
+
+  <div
+    id="thumbs"
+    aria-label="Navigasi halaman katalog"
+  ></div>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+  Gunakan tombol navigasi, panah kiri/kanan
+  pada keyboard, atau usap halaman pada layar sentuh.
+</footer>
+
+
+<!-- =====================================
+     LIBRARY PDF.JS DAN PAGEFLIP
+===================================== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script src="https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+
+<!-- =====================================
+     JAVASCRIPT UTAMA
+===================================== -->
+
+<script>
+
+(async function () {
+
+  const status =
+    document.getElementById("status");
+
+  const errorBox =
+    document.getElementById("err");
+
+  const progress =
+    document.getElementById("progress");
+
+  const bookEl =
+    document.getElementById("book");
+
+  const thumbs =
+    document.getElementById("thumbs");
+
+  const counter =
+    document.getElementById("counter");
+
+  const pageInput =
+    document.getElementById("page-input");
+
+
+  /* =====================================
+     1. PERIKSA LIBRARY
+  ===================================== */
+
+  const pdfjsLib = window.pdfjsLib;
+
+  if (
+    !pdfjsLib ||
+    !window.St ||
+    !window.St.PageFlip
+  ) {
+
+    errorBox.textContent =
+      "Library digital gagal dimuat. Periksa koneksi internet.";
+
+    status.textContent =
+      "Gagal memulai flipbook.";
+
+    return;
+
+  }
+
+
+  /* =====================================
+     2. PDF WORKER
+  ===================================== */
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+
+  try {
+
+    status.textContent =
+      "Membuka dokumen katalog...";
+
+
+    /* =====================================
+       3. MEMBUKA PDF
+    ===================================== */
+
+    const pdf = await pdfjsLib.getDocument({
+      url: "Katalog.pdf"
+    }).promise;
+
+
+    const totalPages = pdf.numPages;
+
+
+    /* =====================================
+       4. UKURAN HALAMAN
+    ===================================== */
+
+    const firstPage =
+      await pdf.getPage(1);
+
+    const originalViewport =
+      firstPage.getViewport({ scale: 1 });
+
+    const ratio =
+      originalViewport.width /
+      originalViewport.height;
+
+    const pageWidth = Math.round(
+      Math.min(560, 690 * ratio)
+    );
+
+    const pageHeight = Math.round(
+      pageWidth / ratio
+    );
+
+
+    /* =====================================
+       5. MEMBUAT STRUKTUR HALAMAN
+    ===================================== */
+
+    const pages = [];
+
+    status.textContent =
+      "Menyiapkan struktur buku...";
+
+
+    for (
+      let i = 1;
+      i <= totalPages;
+      i++
+    ) {
+
+      const holder =
+        document.createElement("div");
+
+      holder.className = "page";
+
+
+      if (i === 1) {
+
+        holder.dataset.density = "hard";
+        holder.dataset.cover = "front";
+
+      } else if (i === totalPages) {
+
+        holder.dataset.density = "hard";
+        holder.dataset.cover = "back";
+
+      } else {
+
+        holder.dataset.density = "soft";
+
+      }
+
+
+      const canvas =
+        document.createElement("canvas");
+
+      canvas.width = 2;
+      canvas.height = 2;
+
+      holder.appendChild(canvas);
+
+      pages.push(holder);
+
+    }
+
+
+    /* =====================================
+       6. THUMBNAIL HALAMAN
+    ===================================== */
+
+    const thumbnailElements = [];
+
+    status.textContent =
+      "Membuat pratinjau katalog...";
+
+
+    for (
+      let i = 1;
+      i <= totalPages;
+      i++
+    ) {
+
+      const page =
+        await pdf.getPage(i);
+
+      const thumbnail =
+        document.createElement("button");
+
+      thumbnail.className = "thumb";
+
+      thumbnail.title =
+        "Buka halaman " + i;
+
+
+      const canvas =
+        document.createElement("canvas");
+
+      const scale = 0.08;
+
+      const viewport =
+        page.getViewport({ scale });
+
+
+      canvas.width =
+        Math.ceil(viewport.width);
+
+      canvas.height =
+        Math.ceil(viewport.height);
+
+
+      await page.render({
+
+        canvasContext:
+          canvas.getContext("2d", {
+            alpha: false
+          }),
+
+        viewport: viewport
+
+      }).promise;
+
+
+      thumbnail.appendChild(canvas);
+
+
+      thumbnail.addEventListener(
+        "click",
+        function () {
+
+          flip.flip(i - 1);
+
+        }
+      );
+
+
+      thumbs.appendChild(thumbnail);
+
+      thumbnailElements.push(thumbnail);
+
+
+      const percent =
+        Math.round((i / totalPages) * 100);
+
+      progress.style.width =
+        percent + "%";
+
+
+      if (
+        i % 5 === 0 ||
+        i === totalPages
+      ) {
+
+        status.textContent =
+          `Membuat pratinjau ${i} dari ${totalPages}...`;
+
+      }
+
+    }
+
+
+    /* =====================================
+       7. INISIALISASI PAGEFLIP
+    ===================================== */
+
+    const flip =
+      new St.PageFlip(bookEl, {
+
+        width: pageWidth,
+        height: pageHeight,
+
+        size: "stretch",
+
+        minWidth: 260,
+        maxWidth: 900,
+
+        minHeight: 320,
+        maxHeight: 1100,
+
+        drawShadow: true,
+
+        maxShadowOpacity: 0.55,
+
+        flippingTime: 1000,
+
+        usePortrait: true,
+
+        startPage: 0,
+
+        showCover: true,
+
+        autoSize: true,
+
+        mobileScrollSupport: true,
+
+        useMouseEvents: true,
+
+        clickEventForward: true,
+
+        disableFlipByClick: false
+
+      });
+
+
+    flip.loadFromHTML(pages);
+
+
+    /* =====================================
+       8. RENDER HALAMAN BERTAHAP
+    ===================================== */
+
+    const renderedPages = new Set();
+
+    const renderingPages = new Map();
+
+
+    async function renderPage(pageNumber) {
+
+      if (
+        pageNumber < 1 ||
+        pageNumber > totalPages
+      ) {
+
+        return;
+
+      }
+
+
+      if (
+        renderedPages.has(pageNumber)
+      ) {
+
+        return;
+
+      }
+
+
+      if (
+        renderingPages.has(pageNumber)
+      ) {
+
+        return renderingPages.get(pageNumber);
+
+      }
+
+
+      const task = (async function () {
+
+        const page =
+          await pdf.getPage(pageNumber);
+
+
+        const scale = Math.min(
+          1.1,
+          Math.max(0.75, 900 / pageWidth)
+        );
+
+
+        const viewport =
+          page.getViewport({ scale });
+
+
+        const canvas =
+          pages[pageNumber - 1]
+          .querySelector("canvas");
+
+
+        canvas.width =
+          Math.ceil(viewport.width);
+
+        canvas.height =
+          Math.ceil(viewport.height);
+
+
+        await page.render({
+
+          canvasContext:
+            canvas.getContext("2d", {
+              alpha: false
+            }),
+
+          viewport: viewport
+
+        }).promise;
+
+
+        renderedPages.add(pageNumber);
+
+      })();
+
+
+      renderingPages.set(pageNumber, task);
+
+
+      try {
+
+        await task;
+
+      } finally {
+
+        renderingPages.delete(pageNumber);
+
+      }
+
+    }
+
+
+    /* =====================================
+       9. SIAPKAN HALAMAN DI SEKITAR POSISI
+    ===================================== */
+
+    async function preparePages() {
+
+      const current =
+        flip.getCurrentPageIndex() + 1;
+
+
+      const targets = [
+
+        current - 1,
+        current,
+        current + 1,
+        current + 2
+
+      ];
+
+
+      const validTargets =
+        [...new Set(targets)].filter(
+          number =>
+            number >= 1 &&
+            number <= totalPages
+        );
+
+
+      await Promise.all(
+        validTargets.map(renderPage)
+      );
+
+    }
+
+
+    /* =====================================
+       10. UPDATE NAVIGASI
+    ===================================== */
+
+    function updateNavigation() {
+
+      const current =
+        flip.getCurrentPageIndex() + 1;
+
+
+      counter.textContent =
+        `Halaman ${current} / ${totalPages}`;
+
+
+      pageInput.value = current;
+
+
+      thumbnailElements.forEach(
+        (element, index) => {
+
+          element.classList.toggle(
+            "active",
+            index === current - 1
+          );
+
+        }
+      );
+
+
+      const activeThumb =
+        thumbnailElements[current - 1];
+
+
+      if (activeThumb) {
+
+        activeThumb.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "center"
+        });
+
+      }
+
+
+      preparePages().catch(console.error);
+
+    }
+
+
+    flip.on("flip", updateNavigation);
+
+
+    /* =====================================
+       11. TOMBOL SEBELUMNYA DAN BERIKUTNYA
+    ===================================== */
+
+    document
+      .getElementById("prev")
+      .addEventListener("click", function () {
+
+        flip.flipPrev();
+
+      });
+
+
+    document
+      .getElementById("next")
+      .addEventListener("click", function () {
+
+        flip.flipNext();
+
+      });
+
+
+    /* =====================================
+       12. LOMPAT KE HALAMAN
+    ===================================== */
+
+    function goToPage() {
+
+      const number =
+        Number(pageInput.value);
+
+
+      if (
+        !Number.isInteger(number) ||
+        number < 1 ||
+        number > totalPages
+      ) {
+
+        alert(
+          `Masukkan nomor halaman 1 sampai ${totalPages}.`
+        );
+
+        return;
+
+      }
+
+
+      flip.flip(number - 1);
+
+    }
+
+
+    document
+      .getElementById("goto")
+      .addEventListener("click", goToPage);
+
+
+    pageInput.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (event.key === "Enter") {
+
+          goToPage();
+
+        }
+
+      }
+    );
+
+
+    /* =====================================
+       13. ZOOM
+    ===================================== */
+
+    let zoom = 1;
+
+
+    function applyZoom() {
+
+      bookEl.style.transform =
+        `scale(${zoom})`;
+
+      bookEl.style.transformOrigin =
+        "center center";
+
+    }
+
+
+    document
+      .getElementById("zoomin")
+      .addEventListener("click", function () {
+
+        zoom = Math.min(
+          1.4,
+          zoom + 0.1
+        );
+
+        applyZoom();
+
+      });
+
+
+    document
+      .getElementById("zoomout")
+      .addEventListener("click", function () {
+
+        zoom = Math.max(
+          0.7,
+          zoom - 0.1
+        );
+
+        applyZoom();
+
+      });
+
+
+    /* =====================================
+       14. LAYAR PENUH
+    ===================================== */
+
+    document
+      .getElementById("fullscreen")
+      .addEventListener("click", async function () {
+
+        const wrapper =
+          document.getElementById("book-wrap");
+
+
+        try {
+
+          if (!document.fullscreenElement) {
+
+            await wrapper.requestFullscreen();
+
+          } else {
+
+            await document.exitFullscreen();
+
+          }
+
+        } catch (error) {
+
+          console.error(error);
+
+        }
+
+      });
+
+
+    /* =====================================
+       15. KEYBOARD
+    ===================================== */
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (
+          event.target === pageInput
+        ) {
+
+          return;
+
+        }
+
+
+        if (event.key === "ArrowRight") {
+
+          flip.flipNext();
+
+        }
+
+
+        if (event.key === "ArrowLeft") {
+
+          flip.flipPrev();
+
+        }
+
+      }
+    );
+
+
+    /* =====================================
+       16. SELESAI
+    ===================================== */
+
+    await preparePages();
+
+    updateNavigation();
+
+    progress.style.width = "100%";
+
+    status.textContent =
+      "Katalog siap dibaca.";
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    status.textContent =
+      "Gagal memuat katalog.";
+
+    errorBox.textContent =
+      "PDF tidak berhasil dibuka. Pastikan file Katalog.pdf berada di folder yang sama dengan file HTML dan jalankan menggunakan Live Server.";
+
+  }
+
+})();
+
+</script>
+
+</body>
+</html>
